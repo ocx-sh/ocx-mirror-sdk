@@ -43,8 +43,9 @@ OcxMirrorError                          # single base; user does `except OcxMirr
 │                                       # attribute: payload (dict | list | None)
 ├── SchemaError                         # Release.from_dict missing/typed-wrong fields
 │                                       # attribute: field (str | None)
-└── CacheError                          # FileCache file IO failure, corrupt on-disk JSON
-                                        # attribute: path (Path | None)
+├── CacheError                          # FileCache file IO failure, corrupt on-disk JSON
+│                                       # attribute: path (Path | None)
+└── SbomCommandError                    # ocx-mirror-sbom-syft cannot produce its document
 ```
 
 Catch granularity:

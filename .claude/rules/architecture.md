@@ -28,15 +28,21 @@ paths:
 | `gitlab/` | GitLab release source package. Only `list_releases` is exported (as `gitlab.list_releases`). |
 | `gitlab/_rest.py` | REST backend (`httpx` via `http.fetch_json`). Takes a `"namespace/project"` slug. Paginated `GET /api/v4/projects/:id/releases`; caches per `(host, namespace, project)` for 1h. Configurable `host=`, optional `client=` DI hook. `draft` always `False`; `prerelease` ← `upcoming_release`; assets from `assets.links`. |
 | `gitlab/_auth.py` | `_get_token` — reads `GITLAB_TOKEN`. |
+| `sbom/` | SBOM commands for `ocx-mirror`'s `sbom:` hook. Package marker only. |
+| `sbom/syft.py` | `ocx-mirror-sbom-syft` console script. Runs the pinned syft via `ocx package exec`, adds lock-hashed wheels and `*.libs` / `.dylibs` files, writes CycloneDX to `OCX_MIRROR_SBOM_OUTPUT` atomically. Failures raise `SbomCommandError`; `main()` turns any failure into one stderr line and exit 1. |
 | `_schema.py` | **Generated.** Dataclasses for the `url_index` format. Regenerated via `task codegen`. |
 
 ## Public API contract
 
 | Symbol | Stability |
 |---|---|
-| `IndexBuilder` | `add_version(version, *, assets, prerelease=False)` + `build()` + `emit(file=stdout)`. `build()` returns a snapshot. |
+| `IndexBuilder` | `add_version(version, *, assets, prerelease=False, sbom=None)` + `build()` + `emit(file=stdout)`. `build()` returns a snapshot. |
 | `github.list_releases("owner/repo", *, backend=github.Backend.REST, ...)` | GitHub source. Single router over REST + GraphQL. Accepts `Backend` enum or raw string. Unknown backend → `ValueError`. |
 | `gitlab.list_releases("namespace/project", *, host="https://gitlab.com", include_prereleases=True, ...)` | GitLab source. REST only. Self-hosted via `host=`. No `draft`/`backend` params. |
+| `IndexAsset(url, sha256=None, sbom=None)` | Frozen dataclass for an asset with hash and SBOM; a plain URL string stays valid in `assets`. |
+| `SbomRef(url, sha256=None)` | Frozen dataclass for an SBOM reference; emitted as a string when `sha256` is unset. |
+| `add_version(..., sbom=)` | Version-level SBOM default (URL or `SbomRef`); an asset-level `sbom` overrides it. |
+| `ocx-mirror-sbom-syft` | Console script. Reads `OCX_MIRROR_SBOM_*`, optional `--report [PATH]`, exit 0 or 1 with one stderr line. |
 | `github.Backend` | `StrEnum` with `REST` / `GRAPHQL` (GitHub). |
 | `Asset`, `Release` | Frozen dataclasses; assume forward-additive fields. |
 | `extract_urls(text)` | Returns deduplicated `list[str]`. |
@@ -59,6 +65,8 @@ This SDK is a downstream consumer. The flow:
 1. `task schema:fetch` (or `task codegen`) pulls `https://ocx.sh/schemas/url-index/v1.json` into `schemas/url-index.v1.json`.
 2. `task codegen` runs `datamodel-codegen` on that file → writes `src/ocx_mirror_sdk/_schema.py`.
 3. The vendored `schemas/url-index.v1.json` is checked in as a release snapshot and also used by `tests/test_schema.py` to validate `IndexBuilder` output round-trip.
+
+Until the schema is published, regenerate it from the `ocx-mirror schema url-index` output of the mirror branch. The taskfile's `SCHEMA_URL` override accepts a `file://` URL.
 
 When the upstream schema bumps to `/v2.json`, ship a new major version of this SDK. Within `v1` of the schema, additive changes are non-breaking for consumers as long as the builder still produces valid documents.
 
