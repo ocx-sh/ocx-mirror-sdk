@@ -10,6 +10,11 @@ Python SDK for authoring [`ocx-mirror`](https://github.com/ocx-sh/ocx) generator
 
 📖 **Full documentation: <https://ocx-sh.github.io/ocx-mirror-sdk/>**
 
+## Features
+
+- `url_index` assets and versions carry an optional SBOM reference (`sbom`: a URL or `{url, sha256}`), emitted by `IndexBuilder.add_version(..., sbom=)` and `IndexAsset`.
+- `ocx-mirror-sbom-syft`, an `ocx-mirror` SBOM command that scans a package with a pinned syft and adds wheel hashes and bundled shared libraries.
+
 ## Install
 
 Published on [PyPI](https://pypi.org/project/ocx-mirror-sdk/). In a

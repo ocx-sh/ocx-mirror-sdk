@@ -159,6 +159,7 @@ nav:
       - python-build-standalone (GraphQL): recipes/python-build-standalone.md
       - URLs from release notes: recipes/url-from-notes.md
       - Combined index: recipes/combined-index.md
+      - SBOM with syft: recipes/sbom-syft.md
   - API reference:
       - api/index.md
       - IndexBuilder: api/index-builder.md

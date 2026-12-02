@@ -35,3 +35,7 @@ recipes.
 ## `CacheError`
 
 ::: ocx_mirror_sdk.errors.CacheError
+
+## `SbomCommandError`
+
+::: ocx_mirror_sdk.errors.SbomCommandError
