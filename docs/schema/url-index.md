@@ -38,7 +38,7 @@ Canonical JSON Schema: <https://ocx.sh/schemas/url-index/v1.json>.
 The test suite verifies the round trip:
 
 ```bash
-ocx run -- task test  # tests/test_schema.py validates IndexBuilder output
+ocx exec -- task test  # tests/test_schema.py validates IndexBuilder output
 ```
 
 ## Versioning

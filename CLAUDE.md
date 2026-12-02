@@ -27,7 +27,7 @@ The `url_index` JSON format is **owned by** the `ocx_mirror` Rust crate in the m
 This SDK is a **downstream consumer**. The schema flow:
 
 1. Schema author updates the Rust type → regenerates → website publishes the new JSON.
-2. SDK maintainer runs `ocx run -- task codegen` here → `_schema.py` regenerates from the URL.
+2. SDK maintainer runs `ocx exec -- task codegen` here → `_schema.py` regenerates from the URL.
 3. Bump SDK version, cut a release. Mirror repos update their pins.
 
 When the schema gets a breaking change (`/v2.json`), this SDK ships a new major version.
@@ -40,18 +40,18 @@ This repo manages its own dev toolchain through OCX. Install OCX once:
 curl -sSL https://setup.ocx.sh | sh
 ```
 
-`ocx.toml` declares `task` and `uv`. Run every command through `ocx run`:
+`ocx.toml` declares `task` and `uv`. Run every command through `ocx exec`:
 
 ```bash
-ocx run -- task verify    # format check + lint + types + tests
-ocx run -- task test
-ocx run -- task codegen   # regenerate _schema.py
-ocx run -- task format    # apply ruff formatter
+ocx exec -- task verify    # format check + lint + types + tests
+ocx exec -- task test
+ocx exec -- task codegen   # regenerate _schema.py
+ocx exec -- task format    # apply ruff formatter
 ```
 
 Python linters (`ruff`, `pyright`) live in `[project.optional-dependencies] dev` in `pyproject.toml` — `uv` pulls them at sync time.
 
-Optional shell convenience: `eval "$(ocx env --shell=sh)"` once per session, then drop the `ocx run --` prefix.
+Optional shell convenience: `eval "$(ocx env --shell=sh)"` once per session, then drop the `ocx exec --` prefix.
 
 ## Build & dev commands
 
@@ -72,7 +72,7 @@ Optional shell convenience: `eval "$(ocx env --shell=sh)"` once per session, the
 
 Published on PyPI as [`ocx-mirror-sdk`](https://pypi.org/project/ocx-mirror-sdk/) — primary install path (`~=X.Y.Z` snippets in README/docs). Git-tag pin and GitHub Release wheel assets remain as alternatives. All reproducible via `uv.lock`.
 
-Release flow: `ocx run -- task release:prepare` (interactive menu, or `BUMP=auto|patch|minor|major`, or `VERSION=X.Y.Z`). It computes the next version from conventional commits via git-cliff, bumps `pyproject.toml` (`uv version`) and the `~=` install snippets, regenerates `CHANGELOG.md`, and runs `task verify`. Review, commit `chore(release): vX.Y.Z`, tag, `git push --atomic origin main vX.Y.Z`. `.github/workflows/release.yml` then validates tag ↔ `pyproject.toml`, verifies, builds wheel + sdist via `uv build`, uploads both as Release assets, and publishes to PyPI via Trusted Publishing (OIDC, GitHub `pypi` environment, no stored tokens). `workflow_dispatch` gives branch dry runs — build only, no publish.
+Release flow: `ocx exec -- task release:prepare` (interactive menu, or `BUMP=auto|patch|minor|major`, or `VERSION=X.Y.Z`). It computes the next version from conventional commits via git-cliff, bumps `pyproject.toml` (`uv version`) and the `~=` install snippets, regenerates `CHANGELOG.md`, and runs `task verify`. Review, commit `chore(release): vX.Y.Z`, tag, `git push --atomic origin main vX.Y.Z`. `.github/workflows/release.yml` then validates tag ↔ `pyproject.toml`, verifies, builds wheel + sdist via `uv build`, uploads both as Release assets, and publishes to PyPI via Trusted Publishing (OIDC, GitHub `pypi` environment, no stored tokens). `workflow_dispatch` gives branch dry runs — build only, no publish.
 
 `CHANGELOG.md` is git-cliff-generated (`cliff.toml`) — never edit it by hand. `docs/changelog.md` embeds it into the docs site via `include-markdown`.
 

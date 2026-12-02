@@ -45,8 +45,8 @@ Analyse → plan → write → run → cover happy, error, edge cases.
 
 ## Tool Preferences
 
-- **`ocx run -- task test`** — full pytest run.
-- **`ocx run -- uv run pytest tests/test_<module>.py -v`** — single-file feedback loop.
+- **`ocx exec -- task test`** — full pytest run.
+- **`ocx exec -- uv run pytest tests/test_<module>.py -v`** — single-file feedback loop.
 - **Mocks**: `unittest.mock.patch` against the module-local cache and login helpers (see existing patterns in `tests/test_github.py`).
 
 ## Constraints

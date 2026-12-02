@@ -72,7 +72,7 @@ When the upstream schema bumps to `/v2.json`, ship a new major version of this S
   - the git tag: `git+https://github.com/ocx-sh/ocx-mirror-sdk@vX.Y.Z` (PEP 723 inline metadata or `[tool.uv.sources]` `git` form), or
   - the wheel asset: `https://github.com/ocx-sh/ocx-mirror-sdk/releases/download/vX.Y.Z/ocx_mirror_sdk-X.Y.Z-py3-none-any.whl` (`[tool.uv.sources]` `url` form).
 - `uv.lock` makes both paths reproducible — git tag → commit SHA, wheel URL → byte hash.
-- The release helper `ocx run -- task release:prep VERSION=X.Y.Z` bumps `pyproject.toml`, `README.md`, and `docs/getting-started/install.md` in one shot. `docs/changelog.md` stays human-curated — rename `## Unreleased` to `## vX.Y.Z — <name>` before tagging.
+- The release helper `ocx exec -- task release:prep VERSION=X.Y.Z` bumps `pyproject.toml`, `README.md`, and `docs/getting-started/install.md` in one shot. `docs/changelog.md` stays human-curated — rename `## Unreleased` to `## vX.Y.Z — <name>` before tagging.
 
 ## Testing
 
