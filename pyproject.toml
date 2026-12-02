@@ -20,6 +20,9 @@ classifiers = [
 ]
 dependencies = ["httpx>=0.28"]
 
+[project.scripts]
+ocx-mirror-sbom-syft = "ocx_mirror_sdk.sbom.syft:main"
+
 [project.urls]
 Homepage = "https://github.com/ocx-sh/ocx-mirror-sdk"
 Repository = "https://github.com/ocx-sh/ocx-mirror-sdk"

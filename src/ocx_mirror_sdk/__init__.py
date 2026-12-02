@@ -20,6 +20,7 @@ from ocx_mirror_sdk.errors import (
     HttpTimeoutError,
     HttpTransportError,
     OcxMirrorError,
+    SbomCommandError,
     SchemaError,
     TransportError,
 )
@@ -51,6 +52,7 @@ __all__ = [
     "IndexBuilder",
     "OcxMirrorError",
     "Release",
+    "SbomCommandError",
     "SbomRef",
     "SchemaError",
     "TransportError",

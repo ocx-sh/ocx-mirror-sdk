@@ -162,6 +162,14 @@ class CacheError(OcxMirrorError):
         super().__init__(message)
 
 
+class SbomCommandError(OcxMirrorError):
+    """The ``ocx-mirror-sbom-syft`` SBOM command could not produce its document.
+
+    Examples: a required ``OCX_MIRROR_SBOM_*`` variable is unset, ``ocx`` or
+    syft failed, syft output is not JSON, the output file already exists.
+    """
+
+
 __all__ = [
     "ApiResponseError",
     "CacheError",
@@ -169,6 +177,7 @@ __all__ = [
     "HttpStatusError",
     "HttpTimeoutError",
     "OcxMirrorError",
+    "SbomCommandError",
     "SchemaError",
     "TransportError",
 ]
