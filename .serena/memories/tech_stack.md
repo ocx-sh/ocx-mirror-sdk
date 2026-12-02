@@ -26,7 +26,7 @@ Managed via OCX (`ocx.toml`):
 - `task` — `ocx.sh/go-task:3` (runner; v3 syntax).
 - `uv` — `ocx.sh/uv:0` (env + package manager; resolves `[project.optional-dependencies] dev`).
 
-`direnv` hook (`.envrc`) sources `ocx direnv export` so `task` + `uv` are on `PATH` inside the repo. Without `direnv`, prefix every command with `ocx run -- …`.
+`direnv` hook (`.envrc`) sources `ocx direnv export` so `task` + `uv` are on `PATH` inside the repo. Without `direnv`, prefix every command with `ocx exec -- …`.
 
 ## Build backend
 

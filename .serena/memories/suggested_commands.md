@@ -1,6 +1,6 @@
 # Suggested Commands
 
-All commands assume `direnv allow` has been run (or session has `eval "$(ocx env --shell=sh)"`). Otherwise prefix with `ocx run -- `.
+All commands assume `direnv allow` has been run (or session has `eval "$(ocx env --shell=sh)"`). Otherwise prefix with `ocx exec -- `.
 
 ## Dev loop
 
@@ -29,7 +29,7 @@ uv run --extra dev pytest -x        # stop on first failure
 
 | Command | Purpose |
 |---|---|
-| `ocx run -- task verify` | Run the gate without an activated env |
+| `ocx exec -- task verify` | Run the gate without an activated env |
 | `ocx env --shell=sh` | Print eval-able env activation |
 | `ocx direnv export` | Used by `.envrc`; rarely run by hand |
 

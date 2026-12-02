@@ -111,13 +111,13 @@ This repo dogfoods OCX. Install OCX once:
 curl -sSL https://setup.ocx.sh | sh
 ```
 
-Then everything runs through `ocx run`:
+Then everything runs through `ocx exec`:
 
 ```bash
-ocx run -- task verify     # format + lint + types + tests
-ocx run -- task test
-ocx run -- task codegen    # regenerate _schema.py from the published schema
-ocx run -- task docs:serve # live-preview the docs site at localhost:8000
+ocx exec -- task verify     # format + lint + types + tests
+ocx exec -- task test
+ocx exec -- task codegen    # regenerate _schema.py from the published schema
+ocx exec -- task docs:serve # live-preview the docs site at localhost:8000
 ```
 
 OCX bootstraps `task` and `uv`; `uv` pulls Python linters (`ruff`, `pyright`) from `[project.optional-dependencies] dev`, and docs tooling from `[project.optional-dependencies] docs`.

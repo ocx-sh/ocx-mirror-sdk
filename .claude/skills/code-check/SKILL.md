@@ -38,8 +38,8 @@ Role: audit `ocx-mirror-sdk` Python code for Clean Code, SOLID, DRY, pattern con
 ## Tool Preferences
 
 - **Grep/Glob first** — verify patterns before flagging.
-- **`ocx run -- task lint`** — ruff (catches anti-patterns from `quality-python.md` automatically).
-- **`ocx run -- task types`** — pyright surfaces type-system smells.
+- **`ocx exec -- task lint`** — ruff (catches anti-patterns from `quality-python.md` automatically).
+- **`ocx exec -- task types`** — pyright surfaces type-system smells.
 
 ## Output Format
 
