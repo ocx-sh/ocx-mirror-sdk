@@ -23,7 +23,7 @@ from ocx_mirror_sdk.errors import (
     SchemaError,
     TransportError,
 )
-from ocx_mirror_sdk.index import IndexBuilder
+from ocx_mirror_sdk.index import IndexAsset, IndexBuilder, SbomRef
 from ocx_mirror_sdk.releases import Asset, Release
 from ocx_mirror_sdk.text import extract_urls
 
@@ -47,9 +47,11 @@ __all__ = [
     "HttpStatusError",
     "HttpTimeoutError",
     "HttpTransportError",
+    "IndexAsset",
     "IndexBuilder",
     "OcxMirrorError",
     "Release",
+    "SbomRef",
     "SchemaError",
     "TransportError",
     "__version__",
