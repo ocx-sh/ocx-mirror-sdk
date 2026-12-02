@@ -1,42 +1,116 @@
 {
-  "$defs": {
-    "RemoteVersionEntry": {
-      "description": "A single version's metadata and download assets.",
-      "properties": {
-        "assets": {
-          "additionalProperties": {
-            "type": "string"
-          },
-          "description": "Map of asset filename to download URL.",
-          "type": "object"
-        },
-        "prerelease": {
-          "default": false,
-          "description": "Whether this is a pre-release version.",
-          "type": "boolean"
-        }
-      },
-      "required": [
-        "assets"
-      ],
-      "type": "object"
-    }
-  },
-  "$id": "https://ocx.sh/schemas/url-index/v1.json",
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RemoteIndex",
   "description": "Root of the url_index JSON format.\n\nContains a map of version strings to their release assets.",
+  "type": "object",
   "properties": {
     "versions": {
+      "description": "Map of version string (e.g., \"22.15.0\") to version entry.",
+      "type": "object",
       "additionalProperties": {
         "$ref": "#/$defs/RemoteVersionEntry"
-      },
-      "description": "Map of version string (e.g., \"22.15.0\") to version entry.",
-      "type": "object"
+      }
     }
   },
   "required": [
     "versions"
   ],
-  "title": "RemoteIndex",
-  "type": "object"
+  "$defs": {
+    "RemoteVersionEntry": {
+      "description": "A single version's metadata and download assets.",
+      "type": "object",
+      "properties": {
+        "prerelease": {
+          "description": "Whether this is a pre-release version.",
+          "type": "boolean",
+          "default": false
+        },
+        "assets": {
+          "description": "Map of asset filename to its download URL, bare or digest-carrying.",
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/IndexAsset"
+          }
+        },
+        "sbom": {
+          "description": "The version's SBOM, used for every platform whose asset carries none of\nits own.",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/SbomRef"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "assets"
+      ]
+    },
+    "IndexAsset": {
+      "description": "One asset in a url_index document: a bare download URL, or an object\ncarrying the URL plus the publisher's sha256 and/or an SBOM reference.\n\nUntagged, so the schema renders the two forms as alternatives and every\ngenerator written against v1 keeps validating — additive, so the document\nstays url-index **v1** under the same `$id`.\n\n```json\n\"assets\": {\n  \"tool-linux-amd64.tar.gz\": \"https://example.com/tool-linux-amd64.tar.gz\",\n  \"tool-darwin-arm64.tar.gz\": { \"url\": \"https://…\", \"sha256\": \"9f86d081…\", \"sbom\": \"https://…\" }\n}\n```",
+      "anyOf": [
+        {
+          "description": "`\"<name>\": \"<url>\"`",
+          "type": "string"
+        },
+        {
+          "description": "`\"<name>\": { \"url\": \"<url>\", \"sha256\": \"<hex>\", \"sbom\": … }`\n\nOnly `url` is required: an object with just that equals the string form.",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "sbom": {
+              "description": "Overrides the version's SBOM for the platform this asset serves.",
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/SbomRef"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "SbomRef": {
+      "description": "A reference to a published SBOM document: a bare URL, or an object\ncarrying the URL plus its sha256.\n\n```json\n\"sbom\": \"https://example.com/tool.cdx.json\"\n\"sbom\": { \"url\": \"https://example.com/tool.cdx.json\", \"sha256\": \"9f86d081…\" }\n```",
+      "anyOf": [
+        {
+          "description": "`\"sbom\": \"<url>\"`",
+          "type": "string"
+        },
+        {
+          "description": "`\"sbom\": { \"url\": \"<url>\", \"sha256\": \"<hex>\" }`\n\n`sha256` is required: an object without it is a verbose string.",
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string"
+            },
+            "sha256": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "url",
+            "sha256"
+          ]
+        }
+      ]
+    }
+  },
+  "$id": "https://ocx.sh/schemas/url-index/v1.json"
 }
