@@ -74,7 +74,7 @@ url-index v1 with the same `$id`.
 The test suite verifies the round trip:
 
 ```bash
-ocx run -- task test  # tests/test_schema.py validates IndexBuilder output
+ocx exec -- task test  # tests/test_schema.py validates IndexBuilder output
 ```
 
 ## Versioning

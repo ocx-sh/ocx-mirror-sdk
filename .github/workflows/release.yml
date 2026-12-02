@@ -33,10 +33,10 @@ jobs:
       - uses: ocx-sh/setup-ocx@v1
 
       - name: Verify before release
-        run: ocx run -- task verify
+        run: ocx exec -- task verify
 
       - name: Build wheel + sdist
-        run: ocx run -- uv build
+        run: ocx exec -- uv build
 
       - name: Upload artifacts to release
         if: github.ref_type == 'tag'
