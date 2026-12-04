@@ -16,16 +16,15 @@ Usage:
 
 import re
 
-from ocx_mirror_sdk import IndexBuilder, extract_urls, list_releases
+from ocx_mirror_sdk import IndexBuilder, extract_urls, github
 
 # Match the structured Bun release-asset filenames we want to publish.
 ASSET_RE = re.compile(r"^bun-(linux|darwin|windows)-(x64|aarch64)\.zip$")
 
 
 def main() -> None:
-    releases = list_releases(
-        "oven-sh",
-        "bun",
+    releases = github.list_releases(
+        "oven-sh/bun",
         include_prereleases=False,
         include_drafts=False,
     )

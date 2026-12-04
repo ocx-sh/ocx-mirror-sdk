@@ -22,7 +22,7 @@ class OcxMirrorError(Exception):
     Catch this to recover from any SDK-level failure::
 
         try:
-            list_releases("owner", "repo")
+            github.list_releases("owner/repo")
         except OcxMirrorError as e:
             log.warning("SDK call failed: %s", e)
     """

@@ -27,7 +27,7 @@ from ocx_mirror_sdk import (
     HttpTimeoutError,
     OcxMirrorError,
     TransportError,
-    list_releases,
+    github,
 )
 
 log = logging.getLogger("generator")
@@ -37,7 +37,7 @@ logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(messag
 def fetch_with_retry(owner: str, repo: str, *, attempts: int = 3) -> list:
     for attempt in range(1, attempts + 1):
         try:
-            return list_releases(owner, repo)
+            return github.list_releases(f"{owner}/{repo}")
         except (HttpTimeoutError, HttpStatusError) as e:
             # 5xx + timeouts are retry candidates
             if isinstance(e, HttpStatusError) and e.status_code < 500:
