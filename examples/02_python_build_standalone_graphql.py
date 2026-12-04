@@ -19,16 +19,15 @@ Usage:
 
 from pathlib import Path
 
-from ocx_mirror_sdk import Backend, IndexBuilder, configure, list_releases
+from ocx_mirror_sdk import IndexBuilder, configure, github
 
 
 def main() -> None:
     configure(cache_root=Path(".cache/ocx-mirror-sdk"))
 
-    releases = list_releases(
-        "astral-sh",
-        "python-build-standalone",
-        backend=Backend.GRAPHQL,
+    releases = github.list_releases(
+        "astral-sh/python-build-standalone",
+        backend=github.Backend.GRAPHQL,
         include_prereleases=False,
         include_drafts=False,
     )

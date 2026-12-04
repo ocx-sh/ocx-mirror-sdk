@@ -23,7 +23,7 @@ from ocx_mirror_sdk import IndexBuilder, gitlab
 
 
 def main() -> None:
-    releases = gitlab.list_releases("gitlab-org", "gitlab-runner")
+    releases = gitlab.list_releases("gitlab-org/gitlab-runner")
 
     builder = IndexBuilder()
     for r in releases:

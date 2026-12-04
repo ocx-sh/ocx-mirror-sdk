@@ -11,11 +11,11 @@ Usage:
     uv run examples/01_shellcheck_rest.py > shellcheck.json
 """
 
-from ocx_mirror_sdk import IndexBuilder, list_releases
+from ocx_mirror_sdk import IndexBuilder, github
 
 
 def main() -> None:
-    releases = list_releases("koalaman", "shellcheck")
+    releases = github.list_releases("koalaman/shellcheck")
 
     builder = IndexBuilder()
     for r in releases:
